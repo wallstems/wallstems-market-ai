@@ -45,6 +45,14 @@ for name, ticker in markets.items():
             st.warning("No usable price data found.")
             continue
 
+        delta = close.diff()
+gain = delta.clip(lower=0)
+loss = -delta.clip(upper=0)
+avg_gain = gain.rolling(14).mean()
+avg_loss = loss.rolling(14).mean()
+rs = avg_gain / avg_loss.replace(0, np.nan)
+rsi = 100 - (100 / (1 + rs))
+latest_rsi = float(rsi.iloc[-1])
         price = float(close.iloc[-1])
         ema20 = float(close.ewm(span=20).mean().iloc[-1])
         ema50 = float(close.ewm(span=50).mean().iloc[-1])
@@ -60,6 +68,7 @@ for name, ticker in markets.items():
         col1.metric("Latest available price", round(price, 5))
         col2.metric("EMA 20", round(ema20, 5))
         col3.metric("EMA 50", round(ema50, 5))
+st.metric("RSI (14)", round(latest_rsi, 2))
 
         st.write("EMA direction:", direction)
         st.caption("Data source: Yahoo Finance. Prices may differ from broker feeds.")
