@@ -1,0 +1,73 @@
+
+import streamlit as st
+import pandas as pd
+import numpy as np
+import yfinance as yf
+
+st.set_page_config(
+    page_title="Wallstems Market AI",
+    page_icon="📊",
+    layout="wide"
+)
+
+st.title("WALLSTEMS MARKET AI")
+st.caption("Educational Market Analysis Dashboard")
+
+st.divider()
+
+markets = {
+    "XAUUSD": "GC=F",
+    "BTCUSD": "BTC-USD",
+    "USDJPY": "JPY=X"
+}
+
+for name, ticker in markets.items():
+    st.subheader(name)
+
+    try:
+        data = yf.download(
+            ticker,
+            period="1mo",
+            interval="1h",
+            progress=False
+        )
+
+        if data.empty:
+            st.warning("Market data is currently unavailable.")
+            continue
+
+        if isinstance(data.columns, pd.MultiIndex):
+            data.columns = data.columns.get_level_values(0)
+
+        close = data["Close"].dropna()
+
+        if close.empty:
+            st.warning("No usable price data found.")
+            continue
+
+        price = float(close.iloc[-1])
+        ema20 = float(close.ewm(span=20).mean().iloc[-1])
+        ema50 = float(close.ewm(span=50).mean().iloc[-1])
+
+        direction = (
+            "BULLISH" if ema20 > ema50
+            else "BEARISH" if ema20 < ema50
+            else "MIXED"
+        )
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric("Latest available price", round(price, 5))
+        col2.metric("EMA 20", round(ema20, 5))
+        col3.metric("EMA 50", round(ema50, 5))
+
+        st.write("EMA direction:", direction)
+        st.caption("Data source: Yahoo Finance. Prices may differ from broker feeds.")
+        st.line_chart(close.tail(100))
+
+    except Exception as error:
+        st.error(f"Could not load {name}: {error}")
+
+    st.divider()
+
+st.caption("Wallstems Market AI | Version 1.0")
