@@ -72,7 +72,18 @@ for name, ticker in markets.items():
             else "BEARISH" if ema20 < ema50
             else "MIXED"
         )
+        highs = data["High"].dropna()
+        lows = data["Low"].dropna()
 
+        swing_highs = highs[(highs > highs.shift(1)) & (highs > highs.shift(2))]
+        swing_lows = lows[(lows < lows.shift(1)) & (lows < lows.shift(2))]
+
+        if len(swing_highs) >= 2 and len(swing_lows) >= 2:
+            high_structure = "HH" if swing_highs.iloc[-1] > swing_highs.iloc[-2] else "LH"
+            low_structure = "HL" if swing_lows.iloc[-1] > swing_lows.iloc[-2] else "LL"
+        else:
+            high_structure = "Insufficient data"
+            low_structure = "Insufficient data"
         col1, col2, col3 = st.columns(3)
 
         col1.metric("Latest available price", round(price, 5))
