@@ -79,9 +79,9 @@ for name, ticker in markets.items():
         col2.metric("EMA 20", round(ema20, 5))
         col3.metric("EMA 50", round(ema50, 5))
         st.metric("RSI (14)", round(latest_rsi, 2))
-        st.write("1H direction:", trend_4h)
-        st.write("4H direction:", trend_daily)
-        st.write("DAILY direction:", direction)
+        st.write("1H direction:", direction)
+        st.write("4H direction:", trend_4h)
+        st.write("DAILY direction:", trend_daily)
         st.caption("Data source: Yahoo Finance. Prices may differ from broker feeds.")
         st.line_chart(close.tail(100))
 
