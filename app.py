@@ -56,7 +56,17 @@ for name, ticker in markets.items():
         price = float(close.iloc[-1])
         ema20 = float(close.ewm(span=20).mean().iloc[-1])
         ema50 = float(close.ewm(span=50).mean().iloc[-1])
+        close_4h = close.resample("4h").last().dropna()
+        close_daily = close.resample("1D").last().dropna()
 
+        ema20_4h = close_4h.ewm(span=20).mean().iloc[-1]
+        ema50_4h = close_4h.ewm(span=50).mean().iloc[-1]
+
+        ema20_daily = close_daily.ewm(span=20).mean().iloc[-1]
+        ema50_daily = close_daily.ewm(span=50).mean().iloc[-1]
+
+        trend_4h = "BULLISH" if ema20_4h > ema50_4h else "BEARISH"
+        trend_daily = "BULLISH" if ema20_daily > ema50_daily else "BEARISH"
         direction = (
             "BULLISH" if ema20 > ema50
             else "BEARISH" if ema20 < ema50
@@ -69,7 +79,8 @@ for name, ticker in markets.items():
         col2.metric("EMA 20", round(ema20, 5))
         col3.metric("EMA 50", round(ema50, 5))
         st.metric("RSI (14)", round(latest_rsi, 2))
-
+        st.write("4H direction:", trend_4h)
+        st.write("Daily direction:", trend_daily)
         st.write("EMA direction:", direction)
         st.caption("Data source: Yahoo Finance. Prices may differ from broker feeds.")
         st.line_chart(close.tail(100))
