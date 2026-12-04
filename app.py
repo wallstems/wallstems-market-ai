@@ -93,6 +93,8 @@ for name, ticker in markets.items():
         st.write("1H direction:", direction)
         st.write("4H direction:", trend_4h)
         st.write("DAILY direction:", trend_daily)
+        st.write("Market Structure High:", high_structure)
+        st.write("Market Structure Low:", low_structure)
         st.caption("Data source: Yahoo Finance. Prices may differ from broker feeds.")
         st.line_chart(close.tail(100))
 
