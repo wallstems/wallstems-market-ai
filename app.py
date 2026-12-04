@@ -68,7 +68,7 @@ for name, ticker in markets.items():
         col1.metric("Latest available price", round(price, 5))
         col2.metric("EMA 20", round(ema20, 5))
         col3.metric("EMA 50", round(ema50, 5))
-st.metric("RSI (14)", round(latest_rsi, 2))
+        st.metric("RSI (14)", round(latest_rsi, 2))
 
         st.write("EMA direction:", direction)
         st.caption("Data source: Yahoo Finance. Prices may differ from broker feeds.")
