@@ -103,11 +103,11 @@ for name, ticker in markets.items():
         )
 
         if timeframe == "1H":
-        chart_data = close
+            chart_data = close
         elif timeframe == "4H":
-        chart_data = close_4h
+            chart_data = close_4h
         else:
-        chart_data = close_daily
+            chart_data = close_daily
 
         st.line_chart(chart_data.tail(100))
 
