@@ -74,7 +74,8 @@ for name, ticker in markets.items():
         )
         highs = data["High"].dropna()
         lows = data["Low"].dropna()
-
+        recent_resistance = float(highs.tail(20).max())
+        recent_support = float(lows.tail(20).min())
         swing_highs = highs[(highs > highs.shift(1)) & (highs > highs.shift(2))]
         swing_lows = lows[(lows < lows.shift(1)) & (lows < lows.shift(2))]
 
@@ -95,6 +96,8 @@ for name, ticker in markets.items():
         st.write("DAILY direction:", trend_daily)
         st.write("Market Structure High:", high_structure)
         st.write("Market Structure Low:", low_structure)
+        st.write("Estimated Resistance:", round(recent_resistance, 5))
+        st.write("Estimated Support:", round(recent_support, 5))
         st.caption("Data source: Yahoo Finance. Prices may differ from broker feeds.")
         timeframe = st.selectbox(
         "Select chart timeframe",
