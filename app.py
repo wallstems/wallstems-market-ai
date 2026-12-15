@@ -76,17 +76,39 @@ for name, ticker in markets.items():
         lows = data["Low"].dropna()
         recent_resistance = float(highs.tail(20).max())
         recent_support = float(lows.tail(20).min())
-        swing_highs = highs[(highs > highs.shift(1)) & (highs > highs.shift(2))]
-        swing_lows = lows[(lows < lows.shift(1)) & (lows < lows.shift(2))]
+        swing_highs = highs[
+        (highs.shift(1) < highs) &
+        (highs.shift(-1) < highs)
+        ]
 
-        if len(swing_highs) >= 2 and len(swing_lows) >= 2:
-            high_structure = "HH" if swing_highs.iloc[-1] > swing_highs.iloc[-2] else "LH"
-            low_structure = "HL" if swing_lows.iloc[-1] > swing_lows.iloc[-2] else "LL"
-        else:
-            high_structure = "Insufficient data"
-            low_structure = "Insufficient data"
-        col1, col2, col3 = st.columns(3)
+        swing_lows = lows[
+        (lows.shift(1) > lows) &
+        (lows.shift(-1) > lows)
+        ]
 
+        if len(swing_highs) >= 2:
+        previous_high = swing_highs.iloc[-2]
+        latest_high = swing_highs.iloc[-1]
+
+        high_structure = (
+        "HH" if latest_high > previous_high
+        else "LH" if latest_high < previous_high
+        else "Equal High"
+        )
+       else:
+       high_structure = "Insufficient data"
+
+       if len(swing_lows) >= 2:
+       previous_low = swing_lows.iloc[-2]
+       latest_low = swing_lows.iloc[-1]
+
+       low_structure = (
+        "HL" if latest_low > previous_low
+        else "LL" if latest_low < previous_low
+        else "Equal Low"
+       )
+       else:
+       low_structure = "Insufficient data"
         col1.metric("Latest available price", round(price, 5))
         col2.metric("EMA 20", round(ema20, 5))
         col3.metric("EMA 50", round(ema50, 5))
