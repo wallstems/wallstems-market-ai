@@ -98,9 +98,9 @@ for name, ticker in markets.items():
         else:
             high_structure = "Insufficient data"
 
-       if len(swing_lows) >= 2:
-       previous_low = swing_lows.iloc[-2]
-       latest_low = swing_lows.iloc[-1]
+        if len(swing_lows) >= 2:
+           previous_low = swing_lows.iloc[-2]
+           latest_low = swing_lows.iloc[-1]
 
        low_structure = (
         "HL" if latest_low > previous_low
