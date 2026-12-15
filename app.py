@@ -108,7 +108,7 @@ for name, ticker in markets.items():
         else "Equal Low"
        )
        else:
-       low_structure = "Insufficient data"
+        low_structure = "Insufficient data"
         col1.metric("Latest available price", round(price, 5))
         col2.metric("EMA 20", round(ema20, 5))
         col3.metric("EMA 50", round(ema50, 5))
