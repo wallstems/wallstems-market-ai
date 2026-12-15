@@ -96,7 +96,20 @@ for name, ticker in markets.items():
         st.write("Market Structure High:", high_structure)
         st.write("Market Structure Low:", low_structure)
         st.caption("Data source: Yahoo Finance. Prices may differ from broker feeds.")
-        st.line_chart(close.tail(100))
+        timeframe = st.selectbox(
+    "Select chart timeframe",
+    ["1H", "4H", "Daily"],
+    key=f"{name}_timeframe"
+)
+
+if timeframe == "1H":
+    chart_data = close
+elif timeframe == "4H":
+    chart_data = close_4h
+else:
+    chart_data = close_daily
+
+st.line_chart(chart_data.tail(100))
 
     except Exception as error:
         st.error(f"Could not load {name}: {error}")
