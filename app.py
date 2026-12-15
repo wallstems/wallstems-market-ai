@@ -97,10 +97,10 @@ for name, ticker in markets.items():
         st.write("Market Structure Low:", low_structure)
         st.caption("Data source: Yahoo Finance. Prices may differ from broker feeds.")
         timeframe = st.selectbox(
-    "Select chart timeframe",
-    ["1H", "4H", "Daily"],
-    key=f"{name}_timeframe"
-)
+        "Select chart timeframe",
+        ["1H", "4H", "Daily"],
+        key=f"{name}_timeframe"
+        )
 
         if timeframe == "1H":
         chart_data = close
