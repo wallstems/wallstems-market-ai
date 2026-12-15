@@ -87,7 +87,7 @@ for name, ticker in markets.items():
         ]
 
         if len(swing_highs) >= 2:
-        previous_high = swing_highs.iloc[-2]
+            previous_high = swing_highs.iloc[-2]
         latest_high = swing_highs.iloc[-1]
 
         high_structure = (
