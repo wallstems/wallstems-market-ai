@@ -102,7 +102,7 @@ for name, ticker in markets.items():
            previous_low = swing_lows.iloc[-2]
            latest_low = swing_lows.iloc[-1]
 
-       low_structure = (
+           low_structure = (
         "HL" if latest_low > previous_low
         else "LL" if latest_low < previous_low
         else "Equal Low"
