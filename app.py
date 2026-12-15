@@ -102,14 +102,14 @@ for name, ticker in markets.items():
     key=f"{name}_timeframe"
 )
 
-if timeframe == "1H":
-    chart_data = close
-elif timeframe == "4H":
-    chart_data = close_4h
-else:
-    chart_data = close_daily
+        if timeframe == "1H":
+        chart_data = close
+        elif timeframe == "4H":
+        chart_data = close_4h
+        else:
+        chart_data = close_daily
 
-st.line_chart(chart_data.tail(100))
+        st.line_chart(chart_data.tail(100))
 
     except Exception as error:
         st.error(f"Could not load {name}: {error}")
