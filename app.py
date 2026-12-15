@@ -103,12 +103,12 @@ for name, ticker in markets.items():
            latest_low = swing_lows.iloc[-1]
 
            low_structure = (
-        "HL" if latest_low > previous_low
-        else "LL" if latest_low < previous_low
-        else "Equal Low"
-       )
-       else:
-        low_structure = "Insufficient data"
+               "HL" if latest_low > previous_low
+               else "LL" if latest_low < previous_low
+               else "Equal Low"
+            )
+        else:
+            low_structure = "Insufficient data"
         col1.metric("Latest available price", round(price, 5))
         col2.metric("EMA 20", round(ema20, 5))
         col3.metric("EMA 50", round(ema50, 5))
