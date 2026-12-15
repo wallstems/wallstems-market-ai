@@ -88,15 +88,15 @@ for name, ticker in markets.items():
 
         if len(swing_highs) >= 2:
             previous_high = swing_highs.iloc[-2]
-        latest_high = swing_highs.iloc[-1]
+            latest_high = swing_highs.iloc[-1]
 
-        high_structure = (
+            high_structure = (
         "HH" if latest_high > previous_high
         else "LH" if latest_high < previous_high
         else "Equal High"
         )
-       else:
-       high_structure = "Insufficient data"
+        else:
+            high_structure = "Insufficient data"
 
        if len(swing_lows) >= 2:
        previous_low = swing_lows.iloc[-2]
